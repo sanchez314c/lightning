@@ -1,0 +1,122 @@
+{
+  "name": "lightning",
+  "version": "1.0.0",
+  "description": "Multi-Model Cognitive Architecture — Capturing emergent intelligence from strategic LLM composition",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron . --no-sandbox",
+    "dev": "electron . --dev --no-sandbox --remote-debugging-port=58619",
+    "dist": "electron-builder --linux",
+    "dist:all": "electron-builder --mac --win --linux",
+    "dist:mac": "electron-builder --mac",
+    "dist:win": "electron-builder --win",
+    "dist:linux": "electron-builder --linux"
+  },
+  "keywords": [
+    "lightning",
+    "llm",
+    "multi-model",
+    "cognitive-architecture",
+    "tag-team",
+    "ai-orchestration"
+  ],
+  "author": {
+    "name": "J. Michaels",
+    "email": "sanchez314c@jasonpaulmichaels.co",
+    "url": "https://github.com/sanchez314c"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sanchez314c/lightning.git"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^39.0.0",
+    "electron-builder": "^26.0.12"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.78.0",
+    "electron-store": "^11.0.2",
+    "marked": "^15.0.0"
+  },
+  "build": {
+    "appId": "com.lightning.app",
+    "productName": "Lightning",
+    "copyright": "Copyright © 2026 Jason Paul Michaels",
+    "directories": {
+      "output": "dist",
+      "buildResources": "resources"
+    },
+    "files": [
+      "src/**/*",
+      "resources/**/*",
+      "package.json"
+    ],
+    "compression": "maximum",
+    "mac": {
+      "category": "public.app-category.developer-tools",
+      "sign": false,
+      "identity": null,
+      "icon": "resources/icons/icon.icns",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "x64",
+            "arm64",
+            "universal"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "x64",
+            "arm64",
+            "universal"
+          ]
+        }
+      ]
+    },
+    "win": {
+      "icon": "resources/icons/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "linux": {
+      "icon": "resources/icons",
+      "category": "Utility",
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "deb",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "tar.xz",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    }
+  }
+}
