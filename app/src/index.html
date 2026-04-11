@@ -1,0 +1,1665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lightning</title>
+  <style>
+    /* ═══════════════════════════════════════
+       NEO-NOIR GLASS MONITOR DESIGN SYSTEM
+       Lightning — Multi-Model Cognitive Architecture
+       ═══════════════════════════════════════ */
+
+    :root {
+      /* Backgrounds */
+      --bg-void: #0a0b0e;
+      --bg-surface: #111214;
+      --bg-card: #141518;
+      --bg-card-hover: #1a1b1f;
+      --bg-sidebar: #0d0e10;
+      --bg-tertiary: #18191c;
+      --bg-input: #18191c;
+      --bg-modal: rgba(10,11,14,0.94);
+
+      /* Typography */
+      --text-primary: #e8e8ec;
+      --text-secondary: #9a9aa6;
+      --text-muted: #5c5c6a;
+      --text-dim: #44444e;
+      --text-heading: #f4f4f7;
+      --text-accent: #14b8a6;
+      --text-inverse: #0a0b0e;
+
+      /* Accents */
+      --accent-teal: #14b8a6;
+      --accent-teal-dim: rgba(20, 184, 166, 0.12);
+      --accent-teal-glow: rgba(20, 184, 166, 0.25);
+      --accent-teal-hover: #0d9488;
+      --accent-blue: #06b6d4;
+      --accent-purple: #8b5cf6;
+      --accent-purple-dim: rgba(139, 92, 246, 0.12);
+      --accent-amber: #f59e0b;
+
+      /* Status */
+      --success: #10b981;
+      --warning: #f59e0b;
+      --error: #ef4444;
+      --info: #06b6d4;
+
+      /* Borders */
+      --border-subtle: #1e1e24;
+      --border-light: #2a2a30;
+      --border-glow: rgba(20, 184, 166, 0.25);
+      --border-focus: #14b8a6;
+      --border-input: rgba(255, 255, 255, 0.08);
+
+      /* Glass */
+      --glass-bg: rgba(255,255,255,0.03);
+      --glass-border: rgba(255,255,255,0.05);
+      --glass-highlight: rgba(255,255,255,0.06);
+
+      /* Gradients */
+      --gradient-card: linear-gradient(145deg, #141518, #18191c);
+      --gradient-sidebar: linear-gradient(180deg, #0d0e10, #0a0b0e);
+      --gradient-bg: linear-gradient(160deg, #0a0b0e, #0f1012);
+      --gradient-button: linear-gradient(135deg, #14b8a6, #0d9488);
+
+      /* Shadows */
+      --shadow-sm: 0 1px 2px rgba(0,0,0,0.2), 0 2px 4px rgba(0,0,0,0.15);
+      --shadow-md: 0 2px 4px rgba(0,0,0,0.2), 0 4px 8px rgba(0,0,0,0.2), 0 8px 16px rgba(0,0,0,0.15);
+      --shadow-lg: 0 4px 8px rgba(0,0,0,0.2), 0 8px 16px rgba(0,0,0,0.2), 0 16px 32px rgba(0,0,0,0.2);
+      --shadow-xl: 0 4px 8px rgba(0,0,0,0.15), 0 8px 16px rgba(0,0,0,0.15), 0 16px 32px rgba(0,0,0,0.2), 0 32px 64px rgba(0,0,0,0.25);
+      --shadow-card: 0 2px 4px rgba(0,0,0,0.15), 0 4px 12px rgba(0,0,0,0.2), 0 8px 24px rgba(0,0,0,0.15);
+      --shadow-card-hover: 0 4px 8px rgba(0,0,0,0.2), 0 8px 24px rgba(0,0,0,0.25), 0 16px 44px rgba(0,0,0,0.2);
+      --shadow-glow: 0 0 16px rgba(20,184,166,0.15);
+      --shadow-glow-strong: 0 0 24px rgba(20,184,166,0.25);
+      --shadow-glow-teal: 0 0 16px rgba(20, 184, 166, 0.15), 0 0 32px rgba(20, 184, 166, 0.08);
+
+      /* Radius */
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-card: 14px;
+      --radius-lg: 14px;
+      --radius-button: 10px;
+      --radius-input: 10px;
+      --radius-xl: 20px;
+      --radius-full: 9999px;
+
+      /* Spacing */
+      --space-xs: 4px;
+      --space-sm: 8px;
+      --space-md: 16px;
+      --space-lg: 24px;
+      --space-xl: 32px;
+
+      /* Transitions */
+      --transition-fast: 150ms ease;
+      --transition-normal: 250ms ease;
+
+      /* Lightning-specific */
+      --agent-active: #14b8a6;
+      --agent-loading: #f59e0b;
+      --agent-complete: #10b981;
+      --agent-error: #ef4444;
+      --orchestrator-color: #8b5cf6;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { background: transparent !important; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', Roboto, sans-serif;
+      background: transparent !important;
+      color: var(--text-primary);
+      overflow: hidden;
+      padding: 16px;
+      height: 100vh;
+      user-select: none;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Scrollbars — invisible at rest, reveal on hover */
+    * { scrollbar-width: thin; scrollbar-color: rgba(42,42,50,0) transparent; }
+    *:hover { scrollbar-color: #2a2a32 transparent; }
+    *::-webkit-scrollbar { width: 6px; height: 6px; }
+    *::-webkit-scrollbar-track { background: transparent; }
+    *::-webkit-scrollbar-thumb { background: rgba(42,42,50,0); border-radius: 3px; }
+    *:hover::-webkit-scrollbar-thumb { background: #2a2a32; }
+    *::-webkit-scrollbar-thumb:hover { background: #3a3a44; }
+    *::-webkit-scrollbar-corner { background: transparent; }
+
+    /* Selection */
+    ::selection { background: var(--accent-teal-dim); color: var(--text-heading); }
+
+    .app-container {
+      display: flex;
+      height: 100%;
+      background: var(--gradient-bg);
+      border-radius: var(--radius-xl);
+      border: none;
+      box-shadow: none;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* ═══ SIDEBAR ═══ */
+    .sidebar {
+      width: 220px;
+      min-width: 220px;
+      background: var(--gradient-sidebar);
+      border-right: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      padding-top: 4px;
+      overflow: hidden;
+    }
+
+    .nav-items {
+      display: flex;
+      flex-direction: column;
+      padding: var(--space-sm);
+      gap: 2px;
+    }
+
+    .nav-section-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      padding: var(--space-md) var(--space-md) var(--space-xs);
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: 10px var(--space-md);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 500;
+      transition: all 0.15s ease;
+      border-left: 3px solid transparent;
+    }
+
+    .nav-item:hover {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-primary);
+    }
+
+    .nav-item.active {
+      color: var(--accent-teal);
+      background: var(--accent-teal-dim);
+      border-left-color: var(--accent-teal);
+    }
+
+    .nav-icon {
+      font-size: 16px;
+      width: 20px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    /* ═══ MAIN CONTENT ═══ */
+    .main-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* ═══ DRAG HANDLE ═══ */
+    .drag-handle {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 48px;
+      -webkit-app-region: drag;
+      z-index: 50;
+      pointer-events: all;
+    }
+
+    /* Interactive leaf elements opt out of drag */
+    button, input, select, a, .nav-item {
+      -webkit-app-region: no-drag;
+    }
+
+    /* ═══ TITLE BAR ═══ */
+    .title-bar {
+      display: flex;
+      align-items: center;
+      height: 48px;
+      padding: 0 16px;
+      position: relative;
+      z-index: 100;
+      border-bottom: 1px solid var(--border-subtle);
+      background: transparent;
+      flex-shrink: 0;
+    }
+
+    .app-icon {
+      height: 18px;
+      width: auto;
+      object-fit: contain;
+      margin-right: 10px;
+      -webkit-app-region: no-drag;
+    }
+
+    .app-name {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--accent-teal);
+      margin-right: 10px;
+      white-space: nowrap;
+    }
+
+    .app-tagline {
+      font-size: 12px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .spacer { flex: 1; }
+
+    /* Grouped action icons container */
+    .title-bar-controls {
+      display: flex;
+      align-items: center;
+      -webkit-app-region: no-drag;
+      z-index: 200;
+    }
+
+    /* FLAT action icons — About & Settings (NO circle background) */
+    .title-bar-actions {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      margin-right: 10px;
+      -webkit-app-region: no-drag;
+    }
+
+    .action-icon {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+      transition: color var(--transition-fast);
+      -webkit-app-region: no-drag;
+    }
+
+    .action-icon:hover { color: var(--text-primary); }
+    .action-icon#btn-about:hover { color: var(--accent-teal); }
+
+    /* CIRCULAR window controls */
+    .title-bar-window-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      -webkit-app-region: no-drag;
+    }
+
+    .win-ctrl {
+      width: 28px;
+      height: 28px;
+      border-radius: var(--radius-full);
+      border: none;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-muted);
+      font-size: 13px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all var(--transition-fast);
+      -webkit-app-region: no-drag;
+    }
+
+    .win-ctrl:hover { background: rgba(255, 255, 255, 0.12); color: var(--text-primary); }
+    .win-close:hover { background: var(--error) !important; color: white !important; }
+
+    /* ═══ VIEW CONTAINER ═══ */
+    .view-container {
+      flex: 1;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding: var(--space-lg);
+    }
+
+    /* Scrollbar overrides handled by global invisible-at-rest rule above */
+
+    .view { display: none; }
+    .view.active { display: block; }
+
+    /* ═══ STATUS BAR ═══ */
+    .status-bar {
+      height: 28px;
+      padding: 0 16px;
+      background: var(--bg-void);
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      flex-shrink: 0;
+    }
+
+    .status-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-muted);
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--success);
+      box-shadow: 0 0 8px var(--success);
+      flex-shrink: 0;
+    }
+
+    .status-dot.offline { background: #52525b; box-shadow: none; }
+    .status-dot.working { background: var(--warning); box-shadow: 0 0 8px var(--warning); animation: pulse 1.5s infinite; }
+
+    .status-separator { color: var(--text-dim); }
+
+    .status-right { display: flex; align-items: center; gap: 16px; }
+
+    .status-right .app-version {
+      color: var(--accent-teal);
+      font-weight: 500;
+    }
+
+    /* ═══ GLASS CARD ═══ */
+    .glass-card {
+      background: var(--gradient-card);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-card);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-card);
+      transition: transform var(--transition-normal), box-shadow var(--transition-normal), border-color var(--transition-fast);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .glass-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--glass-highlight), transparent);
+      border-radius: inherit;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .glass-card.hoverable:hover {
+      border-color: var(--border-light);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-card-hover);
+    }
+
+    .glass-card.clickable { cursor: pointer; }
+
+    /* ═══ BUTTONS ═══ */
+    .btn {
+      padding: 10px 20px;
+      border: none;
+      border-radius: var(--radius-md);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      background: var(--gradient-button);
+      color: white;
+      box-shadow: 0 2px 8px rgba(20, 184, 166, 0.3);
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 4px 16px rgba(20, 184, 166, 0.4);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--text-primary);
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.15);
+      color: var(--error);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+    }
+
+    .btn-danger:hover { background: rgba(239, 68, 68, 0.25); }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none !important;
+    }
+
+    /* ═══ FORM ELEMENTS ═══ */
+    .form-group { margin-bottom: var(--space-md); }
+
+    .form-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: var(--space-xs);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .form-input, .form-select, .form-textarea {
+      width: 100%;
+      padding: 10px 14px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-input);
+      border-radius: var(--radius-sm);
+      color: var(--text-primary);
+      font-size: 13px;
+      font-family: inherit;
+      transition: border-color 0.15s;
+    }
+
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      outline: none;
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 2px rgba(20, 184, 166, 0.1);
+    }
+
+    .form-select {
+      cursor: pointer;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%236b7080' viewBox='0 0 16 16'%3E%3Cpath d='M8 11L3 6h10z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      padding-right: 32px;
+    }
+
+    .form-select option { background: var(--bg-card); color: var(--text-primary); }
+
+    .form-textarea { resize: vertical; min-height: 80px; }
+
+    /* ═══ SECTION HEADERS ═══ */
+    .section-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-heading);
+      margin-bottom: var(--space-sm);
+    }
+
+    .section-subtitle {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: var(--space-lg);
+    }
+
+    /* ═══ GRID LAYOUTS ═══ */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-md); }
+    .grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--space-md); }
+
+    /* ═══ BADGES ═══ */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: var(--radius-full);
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .badge-critical { background: rgba(239, 68, 68, 0.15); color: var(--error); }
+    .badge-high { background: rgba(245, 158, 11, 0.15); color: var(--warning); }
+    .badge-medium { background: rgba(59, 130, 246, 0.15); color: var(--info); }
+    .badge-low { background: rgba(107, 112, 128, 0.15); color: var(--text-muted); }
+    .badge-proven { background: rgba(16, 185, 129, 0.15); color: var(--success); }
+    .badge-theorized { background: rgba(139, 92, 246, 0.15); color: var(--accent-purple); }
+
+    /* ═══ ANIMATIONS ═══ */
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .animate-in {
+      animation: fadeIn 0.3s ease forwards;
+    }
+
+    /* ═══════════════════════════════════════
+       VIEW: DASHBOARD
+       ═══════════════════════════════════════ */
+    #view-dashboard .hero-card {
+      padding: var(--space-xl);
+      margin-bottom: var(--space-lg);
+      background:
+        radial-gradient(ellipse at 80% 80%, rgba(20, 184, 166, 0.08) 0%, transparent 50%),
+        radial-gradient(ellipse at 20% 20%, rgba(139, 92, 246, 0.06) 0%, transparent 50%),
+        var(--gradient-card);
+      border: 1px solid rgba(20, 184, 166, 0.15);
+    }
+
+    #view-dashboard .hero-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle, rgba(255,255,255,0.06) 1px, transparent 1px);
+      background-size: 24px 24px;
+      opacity: 0.4;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .hero-title {
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--text-heading);
+      margin-bottom: var(--space-sm);
+    }
+
+    .hero-title span { color: var(--accent-teal); }
+
+    .hero-desc {
+      font-size: 15px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      max-width: 700px;
+    }
+
+    .stat-card {
+      text-align: center;
+      padding: var(--space-lg);
+    }
+
+    .stat-value {
+      font-size: 36px;
+      font-weight: 700;
+      color: var(--accent-teal);
+      font-family: 'SF Mono', 'Consolas', monospace;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: var(--space-xs);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .mechanism-card {
+      padding: var(--space-md);
+      text-align: center;
+    }
+
+    .mechanism-icon { font-size: 24px; margin-bottom: var(--space-sm); }
+    .mechanism-name { font-size: 12px; font-weight: 600; color: var(--text-primary); }
+    .mechanism-desc { font-size: 11px; color: var(--text-muted); margin-top: 4px; }
+
+    .quick-actions {
+      display: flex;
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+
+    /* ═══════════════════════════════════════
+       VIEW: TOPOLOGY EXPLORER
+       ═══════════════════════════════════════ */
+    .topology-selector {
+      display: flex;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+      flex-wrap: wrap;
+    }
+
+    .topology-tab {
+      padding: 8px 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 500;
+      transition: all 0.15s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .topology-tab:hover { border-color: var(--border-light); color: var(--text-primary); }
+    .topology-tab.active {
+      border-color: var(--accent-teal);
+      color: var(--accent-teal);
+      background: var(--accent-teal-dim);
+    }
+
+    .topology-content {
+      display: flex;
+      gap: var(--space-lg);
+      height: 480px;
+    }
+
+    .topology-canvas-container {
+      flex: 3;
+      position: relative;
+      background: var(--bg-void);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-subtle);
+      overflow: hidden;
+    }
+
+    #topology-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .topology-nodes-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .topology-node {
+      position: absolute;
+      pointer-events: auto;
+      background: var(--gradient-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 8px 12px;
+      text-align: center;
+      min-width: 70px;
+      box-shadow: var(--shadow-sm);
+      transform: translate(-50%, -50%);
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+
+    .topology-node.orchestrator { border-color: rgba(139, 92, 246, 0.4); }
+    .topology-node.orchestrator .node-icon { color: var(--accent-purple); }
+    .topology-node.worker { border-color: rgba(20, 184, 166, 0.2); }
+    .topology-node.sub-orchestrator { border-color: rgba(139, 92, 246, 0.25); }
+    .topology-node.synthesizer { border-color: rgba(245, 158, 11, 0.3); }
+    .topology-node.warm-node { border-color: rgba(239, 68, 68, 0.2); }
+
+    .topology-node.active {
+      border-color: var(--accent-teal);
+      box-shadow: var(--shadow-glow-teal);
+    }
+
+    .node-icon { font-size: 16px; }
+    .node-label { font-size: 11px; color: var(--text-secondary); margin-top: 2px; }
+    .node-status {
+      font-size: 9px;
+      color: var(--text-dim);
+      margin-top: 2px;
+      text-transform: uppercase;
+    }
+
+    .topology-info {
+      flex: 2;
+      overflow-y: auto;
+    }
+
+    .topology-info h2 {
+      font-size: 22px;
+      color: var(--text-heading);
+      margin-bottom: 4px;
+    }
+
+    .topology-info .subtitle {
+      font-size: 14px;
+      color: var(--accent-teal);
+      margin-bottom: var(--space-md);
+    }
+
+    .topology-info .info-section {
+      margin-bottom: var(--space-md);
+    }
+
+    .topology-info .info-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: var(--space-xs);
+    }
+
+    .topology-info .info-text {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .topology-info ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .topology-info li {
+      font-size: 13px;
+      color: var(--text-secondary);
+      padding: 3px 0;
+      padding-left: 16px;
+      position: relative;
+    }
+
+    .topology-info li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      color: var(--accent-teal);
+    }
+
+    /* ═══════════════════════════════════════
+       VIEW: LIVE SESSION
+       ═══════════════════════════════════════ */
+    .session-config {
+      display: flex;
+      gap: var(--space-md);
+      align-items: flex-end;
+      flex-wrap: wrap;
+      margin-bottom: var(--space-lg);
+      padding: var(--space-md);
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .session-config .form-group { margin-bottom: 0; flex: 1; min-width: 140px; }
+    .session-config .form-group.wide { flex: 2; min-width: 240px; }
+
+    .session-layout {
+      display: flex;
+      gap: var(--space-lg);
+      height: calc(100vh - 340px);
+      min-height: 400px;
+    }
+
+    .session-viz {
+      flex: 2;
+      position: relative;
+      background: var(--bg-void);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-subtle);
+      overflow: hidden;
+    }
+
+    #session-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .session-nodes-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .session-feed {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 300px;
+    }
+
+    .feed-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: var(--space-sm);
+    }
+
+    .feed-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-heading);
+    }
+
+    .findings-counter {
+      font-family: 'SF Mono', 'Consolas', monospace;
+      font-size: 14px;
+      color: var(--accent-teal);
+      font-weight: 700;
+    }
+
+    .feed-log {
+      flex: 1;
+      background: var(--bg-void);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: var(--space-sm);
+      overflow-y: auto;
+      font-family: 'SF Mono', 'Consolas', 'Courier New', monospace;
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--text-secondary);
+    }
+
+    /* feed-log scrollbar handled by global invisible-at-rest rule */
+
+    .feed-entry {
+      padding: 4px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.03);
+    }
+
+    .feed-entry .timestamp { color: var(--text-dim); }
+    .feed-entry .agent-name { color: var(--accent-teal); font-weight: 600; }
+    .feed-entry .event-type { color: var(--accent-purple); }
+    .feed-entry.error .event-type { color: var(--error); }
+    .feed-entry.synthesis .event-type { color: var(--accent-amber); }
+
+    .session-metrics {
+      display: flex;
+      gap: var(--space-lg);
+      margin-top: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--bg-card);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .metric { display: flex; align-items: center; gap: var(--space-sm); }
+    .metric-label { font-size: 11px; color: var(--text-muted); text-transform: uppercase; }
+    .metric-value { font-size: 14px; font-weight: 600; color: var(--text-primary); font-family: 'SF Mono', monospace; }
+
+    /* ═══════════════════════════════════════
+       VIEW: KNOWLEDGE BASE
+       ═══════════════════════════════════════ */
+    .kb-tabs {
+      display: flex;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+      flex-wrap: wrap;
+    }
+
+    .kb-tab {
+      padding: 8px 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      cursor: pointer;
+      font-size: 13px;
+      transition: all 0.15s;
+    }
+
+    .kb-tab:hover { border-color: var(--border-light); color: var(--text-primary); }
+    .kb-tab.active {
+      border-color: var(--accent-teal);
+      color: var(--accent-teal);
+      background: var(--accent-teal-dim);
+    }
+
+    .kb-content {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: var(--space-xl);
+      max-height: calc(100vh - 280px);
+      overflow-y: auto;
+    }
+
+    /* kb-content scrollbar handled by global invisible-at-rest rule */
+
+    /* Markdown rendering */
+    .kb-content h1 { font-size: 24px; color: var(--text-heading); margin: 0 0 var(--space-md); border-bottom: 1px solid var(--border-subtle); padding-bottom: var(--space-sm); }
+    .kb-content h2 { font-size: 20px; color: var(--text-heading); margin: var(--space-lg) 0 var(--space-sm); }
+    .kb-content h3 { font-size: 16px; color: var(--text-heading); margin: var(--space-md) 0 var(--space-sm); }
+    .kb-content p { font-size: 14px; color: var(--text-secondary); line-height: 1.7; margin-bottom: var(--space-md); }
+    .kb-content strong { color: var(--text-primary); }
+    .kb-content em { color: var(--text-secondary); font-style: italic; }
+    .kb-content ul, .kb-content ol { margin: 0 0 var(--space-md) var(--space-lg); color: var(--text-secondary); font-size: 14px; line-height: 1.7; }
+    .kb-content li { margin-bottom: 4px; }
+    .kb-content code { background: rgba(255,255,255,0.06); padding: 2px 6px; border-radius: 4px; font-size: 13px; color: var(--accent-teal); font-family: 'SF Mono', monospace; }
+    .kb-content pre { background: var(--bg-void); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: var(--space-md); margin-bottom: var(--space-md); overflow-x: auto; }
+    .kb-content pre code { background: none; padding: 0; color: var(--text-secondary); display: block; white-space: pre; }
+    .kb-content hr { border: none; border-top: 1px solid var(--border-subtle); margin: var(--space-lg) 0; }
+    .kb-content table { width: 100%; border-collapse: collapse; margin-bottom: var(--space-md); font-size: 13px; }
+    .kb-content th { text-align: left; padding: 8px 12px; background: rgba(255,255,255,0.03); color: var(--text-primary); font-weight: 600; border-bottom: 1px solid var(--border-subtle); }
+    .kb-content td { padding: 8px 12px; border-bottom: 1px solid rgba(255,255,255,0.03); color: var(--text-secondary); }
+    .kb-content blockquote { border-left: 3px solid var(--accent-teal); padding-left: var(--space-md); margin: var(--space-md) 0; color: var(--text-muted); }
+
+    /* ═══════════════════════════════════════
+       VIEW: SESSION HISTORY
+       ═══════════════════════════════════════ */
+    .history-list { display: flex; flex-direction: column; gap: var(--space-sm); }
+
+    .history-card {
+      display: flex;
+      align-items: center;
+      padding: var(--space-md) var(--space-lg);
+      cursor: pointer;
+    }
+
+    .history-card .h-topology { font-size: 20px; margin-right: var(--space-md); }
+    .history-card .h-info { flex: 1; }
+    .history-card .h-task { font-size: 14px; color: var(--text-primary); font-weight: 500; }
+    .history-card .h-meta { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+    .history-card .h-findings {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--accent-teal);
+      font-family: 'SF Mono', monospace;
+    }
+
+    .history-detail {
+      margin-top: var(--space-lg);
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: var(--space-xl);
+      max-height: 500px;
+      overflow-y: auto;
+      font-family: 'SF Mono', monospace;
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--text-secondary);
+      white-space: pre-wrap;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: var(--space-xl) * 2;
+      color: var(--text-dim);
+    }
+
+    .empty-state .empty-icon { font-size: 48px; margin-bottom: var(--space-md); opacity: 0.5; }
+    .empty-state .empty-text { font-size: 15px; }
+
+    /* ═══════════════════════════════════════
+       VIEW: SETTINGS
+       ═══════════════════════════════════════ */
+    .settings-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--space-lg);
+    }
+
+    .settings-section .settings-section-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-heading);
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    /* ═══════════════════════════════════════
+       ABOUT MODAL
+       ═══════════════════════════════════════ */
+    @keyframes overlayFadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    .about-overlay {
+      position: fixed;
+      inset: 0;
+      background: var(--bg-modal);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+    }
+
+    .about-overlay.visible {
+      display: flex;
+      animation: overlayFadeIn 200ms ease;
+    }
+
+    .about-modal {
+      background: var(--gradient-card);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-card);
+      padding: 32px 40px;
+      min-width: 360px;
+      max-width: 440px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow:
+        0 4px 8px rgba(0,0,0,0.15),
+        0 8px 16px rgba(0,0,0,0.15),
+        0 16px 32px rgba(0,0,0,0.2),
+        0 32px 64px rgba(0,0,0,0.25);
+    }
+
+    .about-modal::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+      pointer-events: none;
+    }
+
+    .about-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255,255,255,0.06);
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all var(--transition-fast);
+      z-index: 1;
+    }
+
+    .about-close:hover { background: var(--error); color: white; }
+
+    .about-app-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 12px;
+      margin: 0 auto var(--space-md);
+      display: block;
+    }
+
+    .about-icon { font-size: 64px; margin-bottom: var(--space-md); }
+    .about-name { font-size: 22px; font-weight: 700; color: var(--text-heading); margin: 0 0 4px; }
+    .about-version { font-size: 14px; color: var(--accent-teal); font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', monospace; margin-bottom: 12px; }
+    .about-desc { font-size: 14px; color: var(--text-secondary); margin-bottom: 12px; }
+    .about-license { font-size: 13px; color: var(--text-muted); margin-bottom: var(--space-md); }
+    .about-email { font-size: 12px; color: var(--text-muted); margin-top: 8px; }
+
+    .about-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 24px;
+      background: var(--gradient-button);
+      color: #0a0b0e;
+      text-decoration: none;
+      border-radius: var(--radius-full);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      margin-bottom: 12px;
+      box-shadow: 0 0 16px rgba(20, 184, 166, 0.25);
+      transition: all var(--transition-fast);
+    }
+
+    .about-link:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 24px rgba(20, 184, 166, 0.35);
+    }
+
+    .about-link svg { width: 16px; height: 16px; }
+
+    /* ═══ DIALOGUE MESSAGES ═══ */
+    .dialogue-message {
+      margin-bottom: 16px;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      animation: fadeIn 0.3s ease;
+    }
+
+    .dialogue-message.participant-a {
+      background: rgba(139, 92, 246, 0.06);
+      border-left: 3px solid var(--accent-purple);
+    }
+
+    .dialogue-message.participant-b {
+      background: rgba(20, 184, 166, 0.06);
+      border-left: 3px solid var(--accent-teal);
+    }
+
+    .dialogue-message .msg-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .dialogue-message .msg-label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .dialogue-message.participant-a .msg-label { color: var(--accent-purple); }
+    .dialogue-message.participant-b .msg-label { color: var(--accent-teal); }
+
+    .dialogue-message .msg-turn {
+      font-size: 11px;
+      color: var(--text-dim);
+      font-family: 'SF Mono', monospace;
+    }
+
+    .dialogue-message .msg-body {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .dialogue-message .msg-streaming {
+      display: inline-block;
+      width: 8px;
+      height: 14px;
+      background: var(--accent-teal);
+      animation: pulse 0.8s infinite;
+      margin-left: 2px;
+      vertical-align: middle;
+    }
+
+    .dialogue-thinking {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 16px;
+      color: var(--text-muted);
+      font-size: 13px;
+      font-style: italic;
+    }
+
+    .dialogue-thinking .thinking-dots span {
+      animation: pulse 1.2s infinite;
+      display: inline-block;
+    }
+    .dialogue-thinking .thinking-dots span:nth-child(2) { animation-delay: 0.2s; }
+    .dialogue-thinking .thinking-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+    /* ═══ UTILITY ═══ */
+    .hidden { display: none !important; }
+    .text-teal { color: var(--accent-teal); }
+    .text-muted { color: var(--text-muted); }
+    .mt-md { margin-top: var(--space-md); }
+    .mb-md { margin-bottom: var(--space-md); }
+    .mb-lg { margin-bottom: var(--space-lg); }
+    .flex-row { display: flex; align-items: center; gap: var(--space-sm); }
+    .inline-path {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: 6px 12px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-input);
+      border-radius: var(--radius-sm);
+      font-family: 'SF Mono', monospace;
+      font-size: 12px;
+      color: var(--text-secondary);
+      cursor: pointer;
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .inline-path:hover { border-color: var(--border-focus); }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+
+    <!-- ═══ SIDEBAR ═══ -->
+    <aside class="sidebar">
+      <nav class="nav-items">
+        <div class="nav-item active" data-view="dashboard">
+          <span class="nav-icon">⚡</span> Dashboard
+        </div>
+        <div class="nav-item" data-view="topology">
+          <span class="nav-icon">🔀</span> Topologies
+        </div>
+        <div class="nav-item" data-view="session">
+          <span class="nav-icon">▶</span> Live Session
+        </div>
+        <div class="nav-item" data-view="knowledge">
+          <span class="nav-icon">📚</span> Knowledge Base
+        </div>
+        <div class="nav-item" data-view="history">
+          <span class="nav-icon">📋</span> History
+        </div>
+        <div class="nav-section-label">SYSTEM</div>
+        <div class="nav-item" data-view="settings">
+          <span class="nav-icon">⚙</span> Settings
+        </div>
+      </nav>
+    </aside>
+
+    <!-- ═══ MAIN CONTENT ═══ -->
+    <div class="main-content">
+
+      <!-- DRAG HANDLE — must sit above content, below controls -->
+      <div class="drag-handle"></div>
+
+      <!-- TITLE BAR -->
+      <div class="title-bar">
+        <img src="icon-titlebar.png" class="app-icon" alt="" draggable="false">
+        <span class="app-name">Lightning</span>
+        <span class="app-tagline">Multi-Model Cognitive Architecture</span>
+        <div class="spacer"></div>
+        <div class="title-bar-controls">
+          <div class="title-bar-actions">
+            <button class="action-icon" id="btn-about" title="About">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+            </button>
+            <button class="action-icon" id="btn-settings-shortcut" title="Settings">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            </button>
+          </div>
+          <div class="title-bar-window-controls">
+            <button class="win-ctrl" id="btn-minimize" title="Minimize">&#x2500;</button>
+            <button class="win-ctrl" id="btn-maximize" title="Maximize">&#x25A1;</button>
+            <button class="win-ctrl win-close" id="btn-close" title="Close">&#x2715;</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- VIEW CONTAINER -->
+      <div class="view-container">
+
+        <!-- ═══ DASHBOARD ═══ -->
+        <div class="view active" id="view-dashboard">
+          <div class="glass-card hero-card animate-in">
+            <div class="hero-title">Caught <span>Lightning</span> in a Bottle</div>
+            <p class="hero-desc">
+              When two LLM instances engage in structured dialogue — building on each other's ideas,
+              challenging assumptions, introducing new angles — the combined output produces insights
+              <strong class="text-teal">neither would reach alone</strong>.
+              This is LLM-to-LLM cognitive architecture: emergent intelligence from direct model dialogue.
+            </p>
+          </div>
+
+          <div class="grid-3 mb-lg">
+            <div class="glass-card stat-card hoverable animate-in" style="animation-delay: 0.05s">
+              <div class="stat-value">245</div>
+              <div class="stat-label">Total Findings</div>
+            </div>
+            <div class="glass-card stat-card hoverable animate-in" style="animation-delay: 0.1s">
+              <div class="stat-value">37</div>
+              <div class="stat-label">Critical Issues</div>
+            </div>
+            <div class="glass-card stat-card hoverable animate-in" style="animation-delay: 0.15s">
+              <div class="stat-value">6-10x</div>
+              <div class="stat-label">Yield Multiplier</div>
+            </div>
+          </div>
+
+          <div class="section-title">The Five Mechanisms</div>
+          <div class="section-subtitle">Why multi-model cognition produces emergent intelligence</div>
+          <div class="grid-5 mb-lg">
+            <div class="glass-card mechanism-card hoverable animate-in" style="animation-delay: 0.1s">
+              <div class="mechanism-icon">🎯</div>
+              <div class="mechanism-name">Attention Economics</div>
+              <div class="mechanism-desc">6.5x cognitive density per file</div>
+            </div>
+            <div class="glass-card mechanism-card hoverable animate-in" style="animation-delay: 0.15s">
+              <div class="mechanism-icon">📡</div>
+              <div class="mechanism-name">Prompt Optimization</div>
+              <div class="mechanism-desc">LLM-to-LLM bandwidth</div>
+            </div>
+            <div class="glass-card mechanism-card hoverable animate-in" style="animation-delay: 0.2s">
+              <div class="mechanism-icon">🧊</div>
+              <div class="mechanism-name">Domain Isolation</div>
+              <div class="mechanism-desc">Zero cognitive contamination</div>
+            </div>
+            <div class="glass-card mechanism-card hoverable animate-in" style="animation-delay: 0.25s">
+              <div class="mechanism-icon">⚡</div>
+              <div class="mechanism-name">Parallel Execution</div>
+              <div class="mechanism-desc">6x depth in 1x time</div>
+            </div>
+            <div class="glass-card mechanism-card hoverable animate-in" style="animation-delay: 0.3s">
+              <div class="mechanism-icon">🔮</div>
+              <div class="mechanism-name">Cross-Domain Synthesis</div>
+              <div class="mechanism-desc">Emergent pattern detection</div>
+            </div>
+          </div>
+
+          <div class="quick-actions">
+            <button class="btn btn-primary" onclick="switchView('session')">⚡ New Session</button>
+            <button class="btn btn-secondary" onclick="switchView('topology')">🔀 Explore Topologies</button>
+            <button class="btn btn-secondary" onclick="switchView('knowledge')">📚 Read the Discovery</button>
+          </div>
+        </div>
+
+        <!-- ═══ TOPOLOGY EXPLORER ═══ -->
+        <div class="view" id="view-topology">
+          <div class="section-title">Topology Explorer</div>
+          <div class="section-subtitle">Seven model-to-model cognitive architectures — click to visualize</div>
+
+          <div class="topology-selector" id="topology-selector"></div>
+
+          <div class="topology-content">
+            <div class="topology-canvas-container">
+              <canvas id="topology-canvas"></canvas>
+              <div class="topology-nodes-overlay" id="topology-nodes"></div>
+            </div>
+            <div class="topology-info glass-card" id="topology-info">
+              <p class="text-muted">Select a topology to view its details</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ═══ LIVE SESSION (DIALOGUE) ═══ -->
+        <div class="view" id="view-session">
+          <div class="section-title">Live Dialogue</div>
+          <div class="section-subtitle">LLM-to-LLM brainstorming — two models, structured conversation</div>
+
+          <!-- Topic & Reference -->
+          <div class="session-config" style="flex-direction: column; gap: 12px;">
+            <div style="display: flex; gap: 12px; width: 100%;">
+              <div class="form-group wide" style="flex: 3;">
+                <label class="form-label">Topic</label>
+                <textarea class="form-textarea" id="session-topic" rows="2" placeholder="What should the two models brainstorm about?"></textarea>
+              </div>
+              <div class="form-group" style="flex: 1;">
+                <label class="form-label">Turns</label>
+                <select class="form-select" id="session-turns">
+                  <option value="3">3 turns</option>
+                  <option value="5" selected>5 turns</option>
+                  <option value="8">8 turns</option>
+                  <option value="10">10 turns</option>
+                  <option value="15">15 turns</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Two Participant Columns -->
+            <div style="display: flex; gap: 12px; width: 100%;">
+              <!-- Participant A -->
+              <div style="flex: 1; padding: 12px; background: rgba(139, 92, 246, 0.06); border: 1px solid rgba(139, 92, 246, 0.15); border-radius: 10px;">
+                <div style="font-size: 12px; font-weight: 600; color: var(--accent-purple); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 1px;">Participant A</div>
+                <div class="form-group" style="margin-bottom: 8px;">
+                  <label class="form-label">Label</label>
+                  <input type="text" class="form-input" id="participant-a-label" value="Architect" placeholder="Name for this participant">
+                </div>
+                <div class="form-group" style="margin-bottom: 8px;">
+                  <label class="form-label">Backend</label>
+                  <select class="form-select" id="participant-a-backend">
+                    <option value="claude" selected>Claude CLI</option>
+                    <option value="ollama">Ollama (Local)</option>
+                    <option value="opencode">OpenCode</option>
+                  </select>
+                </div>
+                <div class="form-group" style="margin-bottom: 8px;">
+                  <label class="form-label">Model</label>
+                  <select class="form-select" id="participant-a-model">
+                    <option value="opus" selected>opus</option>
+                    <option value="sonnet">sonnet</option>
+                    <option value="haiku">haiku</option>
+                  </select>
+                </div>
+                <div class="form-group" style="margin-bottom: 0;">
+                  <label class="form-label">Role Prompt (optional)</label>
+                  <textarea class="form-textarea" id="participant-a-prompt" rows="2" placeholder="e.g., You are a systems architect who thinks in constraints and trade-offs..."></textarea>
+                </div>
+              </div>
+
+              <!-- Participant B -->
+              <div style="flex: 1; padding: 12px; background: rgba(20, 184, 166, 0.06); border: 1px solid rgba(20, 184, 166, 0.15); border-radius: 10px;">
+                <div style="font-size: 12px; font-weight: 600; color: var(--accent-teal); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 1px;">Participant B</div>
+                <div class="form-group" style="margin-bottom: 8px;">
+                  <label class="form-label">Label</label>
+                  <input type="text" class="form-input" id="participant-b-label" value="Engineer" placeholder="Name for this participant">
+                </div>
+                <div class="form-group" style="margin-bottom: 8px;">
+                  <label class="form-label">Backend</label>
+                  <select class="form-select" id="participant-b-backend">
+                    <option value="claude" selected>Claude CLI</option>
+                    <option value="ollama">Ollama (Local)</option>
+                    <option value="opencode">OpenCode</option>
+                  </select>
+                </div>
+                <div class="form-group" style="margin-bottom: 8px;">
+                  <label class="form-label">Model</label>
+                  <select class="form-select" id="participant-b-model">
+                    <option value="opus" selected>opus</option>
+                    <option value="sonnet">sonnet</option>
+                    <option value="haiku">haiku</option>
+                  </select>
+                </div>
+                <div class="form-group" style="margin-bottom: 0;">
+                  <label class="form-label">Role Prompt (optional)</label>
+                  <textarea class="form-textarea" id="participant-b-prompt" rows="2" placeholder="e.g., You are a pragmatic engineer who finds concrete solutions..."></textarea>
+                </div>
+              </div>
+            </div>
+
+            <!-- Reference Context -->
+            <div class="form-group" style="width: 100%; margin-bottom: 0;">
+              <label class="form-label">Reference Context (optional — paste code, docs, or prior work)</label>
+              <textarea class="form-textarea" id="session-reference" rows="3" placeholder="Paste any reference material the models should consider during brainstorming..."></textarea>
+            </div>
+
+            <div style="display: flex; gap: 8px; width: 100%;">
+              <button class="btn btn-primary" id="btn-launch" onclick="launchDialogue()">⚡ Launch Dialogue</button>
+              <button class="btn btn-danger hidden" id="btn-cancel" onclick="cancelDialogue()">✕ Cancel</button>
+            </div>
+          </div>
+
+          <!-- Dialogue Visualization -->
+          <div class="session-layout" style="height: calc(100vh - 580px); min-height: 300px;">
+            <div class="session-viz" style="flex: 1;">
+              <canvas id="session-canvas"></canvas>
+              <div class="session-nodes-overlay" id="session-nodes"></div>
+            </div>
+            <div class="session-feed" style="flex: 2;">
+              <div class="feed-header">
+                <span class="feed-title">Dialogue Transcript</span>
+                <span class="findings-counter" id="turn-counter">Turn 0/0</span>
+              </div>
+              <div class="feed-log" id="dialogue-log" style="font-family: inherit; font-size: 14px; line-height: 1.7; padding: 16px;">
+                <div class="empty-state">
+                  <div class="empty-icon">⚡</div>
+                  <div class="empty-text">Configure participants and launch a dialogue</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="session-metrics">
+            <div class="metric">
+              <span class="metric-label">Turn</span>
+              <span class="metric-value" id="metric-turn">0/0</span>
+            </div>
+            <div class="metric">
+              <span class="metric-label">Messages</span>
+              <span class="metric-value" id="metric-messages">0</span>
+            </div>
+            <div class="metric">
+              <span class="metric-label">Elapsed</span>
+              <span class="metric-value" id="metric-elapsed">0:00</span>
+            </div>
+            <div class="metric">
+              <span class="metric-label">Status</span>
+              <span class="metric-value" id="metric-status">Idle</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ═══ KNOWLEDGE BASE ═══ -->
+        <div class="view" id="view-knowledge">
+          <div class="section-title">Knowledge Base</div>
+          <div class="section-subtitle">The Lightning discovery, theory, and architecture documentation</div>
+
+          <div class="kb-tabs" id="kb-tabs"></div>
+          <div class="kb-content" id="kb-content">
+            <p class="text-muted">Select a document to read</p>
+          </div>
+        </div>
+
+        <!-- ═══ SESSION HISTORY ═══ -->
+        <div class="view" id="view-history">
+          <div class="section-title">Session History</div>
+          <div class="section-subtitle">Past Lightning analysis sessions</div>
+
+          <div class="history-list" id="history-list">
+            <div class="empty-state">
+              <div class="empty-icon">📋</div>
+              <div class="empty-text">No sessions yet. Run your first Lightning analysis!</div>
+            </div>
+          </div>
+          <div class="history-detail hidden" id="history-detail"></div>
+        </div>
+
+        <!-- ═══ SETTINGS ═══ -->
+        <div class="view" id="view-settings">
+          <div class="section-title">Settings</div>
+          <div class="section-subtitle">Configure Lightning backends and defaults</div>
+
+          <div class="settings-grid">
+            <div class="glass-card settings-section">
+              <div class="settings-section-title">Claude CLI</div>
+              <div class="form-group">
+                <label class="form-label">Default Model</label>
+                <select class="form-select" id="setting-claude-model" onchange="saveSetting('claudeModel', this.value)">
+                  <option value="haiku">Haiku (Fast)</option>
+                  <option value="sonnet" selected>Sonnet (Balanced)</option>
+                  <option value="opus">Opus (Maximum)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="glass-card settings-section">
+              <div class="settings-section-title">Ollama</div>
+              <div class="form-group">
+                <label class="form-label">Host</label>
+                <input type="text" class="form-input" id="setting-ollama-host" value="localhost" onchange="saveSetting('ollamaHost', this.value)">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Port</label>
+                <input type="number" class="form-input" id="setting-ollama-port" value="11434" onchange="saveSetting('ollamaPort', parseInt(this.value))">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Default Model</label>
+                <select class="form-select" id="setting-ollama-model" onchange="saveSetting('ollamaModel', this.value)">
+                  <option value="qwen3:30b" selected>qwen3:30b</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="glass-card settings-section">
+              <div class="settings-section-title">OpenCode</div>
+              <div class="form-group">
+                <label class="form-label">Default Model</label>
+                <input type="text" class="form-input" id="setting-opencode-model" value="zai-coding-plan/glm-5" onchange="saveSetting('opencodeModel', this.value)">
+              </div>
+            </div>
+
+            <div class="glass-card settings-section">
+              <div class="settings-section-title">Dialogue Defaults</div>
+              <div class="form-group">
+                <label class="form-label">Default Turn Count</label>
+                <select class="form-select" id="setting-default-turns" onchange="saveSetting('defaultTurnCount', parseInt(this.value))">
+                  <option value="3">3 turns</option>
+                  <option value="5" selected>5 turns</option>
+                  <option value="8">8 turns</option>
+                  <option value="10">10 turns</option>
+                  <option value="15">15 turns</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Max Tokens per Turn</label>
+                <select class="form-select" id="setting-default-tokens" onchange="saveSetting('defaultMaxTokens', parseInt(this.value))">
+                  <option value="2048">2048</option>
+                  <option value="4096" selected>4096</option>
+                  <option value="8192">8192</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Default Backend</label>
+                <select class="form-select" id="setting-default-backend" onchange="saveSetting('defaultBackend', this.value)">
+                  <option value="claude" selected>Claude CLI</option>
+                  <option value="ollama">Ollama</option>
+                  <option value="opencode">OpenCode</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="glass-card settings-section" style="grid-column: span 2;">
+              <div class="settings-section-title">Backend Status</div>
+              <div id="backend-status" class="flex-row" style="gap: 24px;">
+                <span>Checking backends...</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /view-container -->
+
+      <!-- STATUS BAR -->
+      <div class="status-bar">
+        <div class="status-left">
+          <span class="status-dot" id="status-dot"></span>
+          <span id="status-text">Status: Ready</span>
+          <span class="status-separator">|</span>
+          <span id="status-count">0 sessions</span>
+        </div>
+        <div class="status-right">
+          <span class="app-version">v1.0.0</span>
+        </div>
+      </div>
+    </div><!-- /main-content -->
+  </div><!-- /app-container -->
+
+  <!-- ═══ ABOUT MODAL ═══ -->
+  <div class="about-overlay" id="about-overlay">
+    <div class="about-modal">
+      <button class="about-close" onclick="closeAbout()">&#x2715;</button>
+      <img src="icon-titlebar.png" class="about-app-icon" alt="">
+      <div class="about-name">Lightning</div>
+      <div class="about-version">v1.0.0</div>
+      <div class="about-desc">Multi-Model Cognitive Architecture — Capturing emergent intelligence from strategic LLM composition</div>
+      <div class="about-license">MIT License | Jason Paul Michaels</div>
+      <button class="about-link" id="about-github-link">
+        <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+        GitHub
+      </button>
+      <div class="about-email">software@jasonpaulmichaels.co</div>
+    </div>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
