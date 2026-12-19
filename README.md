@@ -1,3 +1,6 @@
+> **IN PROGRESS. USE AT YOUR OWN RISK.**
+> This project is unfinished and changes without notice.
+
 # Lightning
 
 **Lightning in a Bottle** — An Electron app for running live LLM-to-LLM dialogues, and a theoretical framework for multi-model cognitive architectures.

@@ -52,3 +52,6 @@ archive/*
 # Temp
 *.tmp
 *.temp
+!.env.example
+.venv/
+venv/
